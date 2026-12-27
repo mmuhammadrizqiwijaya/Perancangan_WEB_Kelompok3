@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rental PS Zone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="pelanggan.css" />
+  </head>
+  <body>
+    <!-- ============ ICON SPRITE ============ -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-gamepad" viewBox="0 0 24 24">
+          <path d="M6 12h4M8 10v4M15 13h.01M18 11h.01" />
+          <rect x="2" y="6" width="20" height="12" rx="6" />
+        </symbol>
+        <symbol id="i-gauge" viewBox="0 0 24 24">
+          <path d="M12 14l4-4" />
+          <path d="M3.3 19a10 10 0 1 1 17.4 0" />
+        </symbol>
+        <symbol id="i-msg" viewBox="0 0 24 24">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+        </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" /></symbol>
+        <symbol id="i-circlecheck" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9 12l2 2 4-4" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" />
+          <path d="M21 21l-4.3-4.3" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></symbol>
+        <symbol id="i-coin" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path
+            d="M12 6v12M15 9.5c-.6-1-1.700-1.500-3-1.500-1.700 0-3 .9-3 2.100 0 3 6 1.500 6 4.400 0 1.200-1.300 2.100-3 2.100-1.300 0-2.400-.5-3-1.500"
+          />
+        </symbol>
+        <symbol id="i-timer" viewBox="0 0 24 24">
+          <circle cx="12" cy="13" r="8" />
+          <path d="M12 9v4l2 2M9 2h6" />
+        </symbol>
+        <symbol id="i-user" viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </symbol>
+        <symbol id="i-key" viewBox="0 0 24 24">
+          <circle cx="8" cy="15" r="4" />
+          <path d="M10.800 12.200L21 2M16 7l3 3" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8S2 12 2 12z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-wrench" viewBox="0 0 24 24">
+          <path
+            d="M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.800-3.800a6 6 0 0 1-7.900 7.900l-6.900 6.900a2.100 2.100 0 0 1-3-3l6.900-6.900a6 6 0 0 1 7.900-7.900z"
+          />
+        </symbol>
+        <symbol id="i-ticket" viewBox="0 0 24 24">
+          <path
+            d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"
+          />
+          <path d="M13 6v12" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+        </symbol>
+        <symbol id="i-star" viewBox="0 0 24 24">
+          <path
+            d="M12 2l3.100 6.300 6.900 1-5 4.900 1.200 6.900L12 17.800 5.800 21.100 7 14.200 2 9.300l6.900-1z"
+          />
+        </symbol>
+        <symbol id="i-wa" viewBox="0 0 24 24">
+          <path d="M3 21l1.700-5A8.500 8.500 0 1 1 8 19.300z" />
+          <path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 .7c-1-.5-1.700-1.200-2.200-2.200l.7-1-1-2z" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+          <rect x="6" y="2" width="12" height="20" rx="2" />
+          <path d="M11 18h2" />
+        </symbol>
+        <symbol id="i-insta" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <path d="M17.5 6.5h.01" />
+        </symbol>
+        <symbol id="i-music" viewBox="0 0 24 24">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 6v6l4 2" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ============ PELANGGAN ============ -->
+    <section class="view customer" id="pelanggan" data-theme="dark">
+      <header class="c-header">
+        <a class="brand" href="#pelanggan">
+          <div class="logo-sm">
+            <svg class="ic"><use href="#i-gamepad" /></svg>
+          </div>
+          <div>
+            <b>RENTAL PS ZONE</b>
+            <small>Simpel • Anti-Bentrok</small>
+          </div>
+        </a>
+        <nav class="c-nav">
+          <a href="#katalog" data-scroll="katalog">Katalog & Jadwal</a>
+          <a href="#booking" data-scroll="booking">Booking</a>
+          <a href="#cek-booking" data-goto="cek-booking">Cek Kode Booking</a>
+        </nav>
+      </header>
+
+      <div class="hero">
+        <!-- GAMBAR HERO: ganti file di sini kalau mau pakai foto lain -->
+        <div class="hero-media">
+          <img
+            src="assets/hero.jpg"
+            alt="PlayStation 5 dan DualSense controller"
+            onerror="this.onerror=null;this.src='hero.jpg'"
+          />
+        </div>
+        <div class="hero-in">
+          <span class="live-badge">
+            <span class="dot g"></span>
+            Buka sekarang • 10:00 – 23:00
+          </span>
+          <h1>
+            MABAR TANPA
+            <br />
+            <span>BENTROK.</span>
+          </h1>
+          <p>
+            Pilih unit, cek jadwal real-time, booking dalam 1 menit. Bayar DP 50% atau lunas, lewat
+            QRIS maupun transfer bank.
+          </p>
+          <div class="hero-btns">
+            <button class="btn btn-primary btn-lg" data-scroll="booking">Booking Sekarang</button>
+            <button class="btn btn-ghost btn-lg" data-scroll="katalog">Lihat Katalog</button>
+          </div>
+          <div class="hero-chips">
+            <span>4 dari 6 unit siap dimainkan</span>
+            <span>Tanpa antre</span>
+            <span>Anti-bentrok jadwal</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="sec" id="kenapa">
+        <div class="info-panel">
+          <h2>Kenapa main di Rental PS Zone?</h2>
+          <p class="info-sub">Semua dibuat supaya kamu tinggal datang dan mabar, tanpa drama jadwal.</p>
+          <div class="why-grid">
+            <div class="why-item">
+              <span class="why-ic"><svg class="ic"><use href="#i-calendar" /></svg></span>
+              <b>Anti-bentrok</b>
+              <p>Jadwal dicek real-time, slot yang sudah dipesan otomatis tertutup.</p>
+            </div>
+            <div class="why-item">
+              <span class="why-ic"><svg class="ic"><use href="#i-wrench" /></svg></span>
+              <b>Unit terawat</b>
+              <p>Stik, TV, dan konsol rutin dicek supaya main tetap nyaman.</p>
+            </div>
+            <div class="why-item">
+              <span class="why-ic"><svg class="ic"><use href="#i-coin" /></svg></span>
+              <b>Bayar fleksibel</b>
+              <p>Pilih DP 50% atau lunas, lewat QRIS maupun transfer bank.</p>
+            </div>
+            <div class="why-item">
+              <span class="why-ic"><svg class="ic"><use href="#i-user" /></svg></span>
+              <b>Tanpa login</b>
+              <p>Cukup isi nama dan WhatsApp, kode booking langsung dibuat.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="cara">
+        <div class="info-panel">
+          <h2>Cara booking, 4 langkah</h2>
+          <div class="how-grid">
+            <div class="how-item">
+              <i>1</i>
+              <b>Pilih unit</b>
+              <p>Pilih PS3, PS4, atau PS5 sesuai selera.</p>
+            </div>
+            <div class="how-item">
+              <i>2</i>
+              <b>Cek jadwal</b>
+              <p>Lihat slot kosong, lalu pilih jam main.</p>
+            </div>
+            <div class="how-item">
+              <i>3</i>
+              <b>Bayar</b>
+              <p>Bayar DP atau lunas lewat QRIS / transfer.</p>
+            </div>
+            <div class="how-item">
+              <i>4</i>
+              <b>Datang & main</b>
+              <p>Tunjukkan kode booking ke kasir.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="katalog">
+        <div class="sec-head">
+          <div>
+            <h2>Katalog Unit & Jadwal</h2>
+            <p>Pilih unit favoritmu, cek slot kosong, lalu booking.</p>
+          </div>
+          <div class="c-search">
+            <svg class="ic"><use href="#i-search" /></svg>
+            <input type="text" id="c-search" placeholder="Cari unit atau game..." />
+          </div>
+        </div>
+        <div class="c-filters" id="c-filters">
+          <button class="cchip active" data-t="all">Semua</button>
+          <button class="cchip" data-t="PS3">PS3</button>
+          <button class="cchip" data-t="PS4">PS4</button>
+          <button class="cchip" data-t="PS5">PS5</button>
+          <button class="cchip" data-t="free">Tersedia</button>
+        </div>
+        <div class="unit-grid" id="c-units"></div>
+      </section>
+
+      <section class="sec" id="booking">
+        <div class="sec-head">
+          <div>
+            <h2>Form Booking</h2>
+            <p>Isi data, pilih jadwal, lalu lanjut ke pembayaran.</p>
+          </div>
+        </div>
+        <div class="book-grid">
+          <form class="book-form" id="book-form" novalidate>
+            <div class="f-row">
+              <div>
+                <label>Nama Lengkap</label>
+                <input type="text" id="b-nama" placeholder="Contoh: Budi Santoso" />
+              </div>
+              <div>
+                <label>No. WhatsApp</label>
+                <input type="tel" id="b-wa" placeholder="0812-3456-7890" />
+              </div>
+            </div>
+            <div class="f-row">
+              <div>
+                <label>Pilih Unit</label>
+                <select id="b-unit"></select>
+              </div>
+              <div>
+                <label>Tanggal Main</label>
+                <input type="date" id="b-tgl" value="2026-12-13" />
+              </div>
+            </div>
+            <p class="tiny hint-day" id="b-day-hint"></p>
+            <div class="f-row">
+              <div>
+                <label>Jam Mulai</label>
+                <select id="b-jam"></select>
+              </div>
+              <div>
+                <label>Durasi</label>
+                <select id="b-dur"></select>
+              </div>
+            </div>
+            <p class="tiny hint-close" id="b-hint"></p>
+            <button type="button" class="btn btn-ghost-d" id="b-cek">Cek Jadwal Unit Ini</button>
+            <label>Jenis Pembayaran</label>
+            <div class="pay-opts two">
+              <label class="pay-opt">
+                <input type="radio" name="paytype" value="dp" checked />
+                <span>
+                  Bayar DP 50%
+                  <small>Sisanya dibayar di kasir saat datang</small>
+                </span>
+              </label>
+              <label class="pay-opt">
+                <input type="radio" name="paytype" value="full" />
+                <span>
+                  Bayar Lunas
+                  <small>Bayar penuh sekarang</small>
+                </span>
+              </label>
+            </div>
+            <label>Metode Pembayaran</label>
+            <div class="pay-opts two">
+              <label class="pay-opt">
+                <input type="radio" name="pay" value="QRIS" checked />
+                <span>
+                  QRIS
+                  <small>Scan lewat e-wallet / m-banking</small>
+                </span>
+              </label>
+              <label class="pay-opt">
+                <input type="radio" name="pay" value="Transfer Bank" />
+                <span>
+                  Transfer Bank
+                  <small>Transfer ke rekening Rental PS Zone</small>
+                </span>
+              </label>
+            </div>
+            <p class="form-error" id="b-err"></p>
+          </form>
+          <aside class="sum-card">
+            <h3>Ringkasan Booking</h3>
+            <dl>
+              <div>
+                <dt>Unit</dt>
+                <dd id="s-unit">-</dd>
+              </div>
+              <div>
+                <dt>Tanggal</dt>
+                <dd id="s-tgl">-</dd>
+              </div>
+              <div>
+                <dt>Jam</dt>
+                <dd id="s-jam">-</dd>
+              </div>
+              <div>
+                <dt>Tarif</dt>
+                <dd id="s-rate">-</dd>
+              </div>
+            </dl>
+            <div class="sum-total">
+              <span>Total Biaya</span>
+              <b id="s-total">Rp 0</b>
+            </div>
+            <div class="sum-via">
+              <span>Metode</span>
+              <b id="s-via">QRIS</b>
+            </div>
+            <div class="sum-dp">
+              <span id="s-paylabel">DP 50% dibayar sekarang</span>
+              <b id="s-pay">Rp 0</b>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" id="b-lanjut" type="button">
+              Lanjut ke Pembayaran
+            </button>
+            <p class="tiny">Slot dikunci selama 15 menit setelah pembayaran dibuat.</p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="kritik-band">
+      <section class="sec" id="kritik">
+        <div class="sec-head">
+          <div>
+            <h2>Kritik & Saran</h2>
+            <p>Bantu kami jadi lebih baik. Masukanmu langsung masuk ke owner.</p>
+          </div>
+        </div>
+        <div class="kritik-wrap">
+        <form class="book-form kritik-form" id="kritik-form">
+          <div class="f-row">
+            <div>
+              <label>Nama</label>
+              <input type="text" id="k-nama" placeholder="Nama kamu" />
+            </div>
+            <div>
+              <label>Jenis Masukan</label>
+              <select id="k-jenis">
+                <option>Pelayanan</option>
+                <option>Kondisi PS</option>
+                <option>Request Game</option>
+              </select>
+            </div>
+          </div>
+          <label>Penilaian</label>
+          <div class="stars" id="stars"></div>
+          <label>Pesan</label>
+          <textarea id="k-pesan" rows="3" placeholder="Tulis kritik atau saran..."></textarea>
+          <button class="btn btn-primary" type="submit">Kirim Masukan</button>
+        </form>
+          <div class="kritik-mascot">
+            <img
+              src="assets/maskot.png"
+              alt="Maskot Rental PS Zone"
+              onerror="this.onerror=null;this.src='maskot.png'"
+            />
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <footer class="c-footer">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <div class="foot-logo">
+              <svg class="ic"><use href="#i-gamepad" /></svg>
+              <b>RENTAL PS ZONE</b>
+            </div>
+            <p>Simpel, anti-bentrok, tinggal datang.</p>
+          </div>
+          <div class="foot-col">
+            <h5>
+              <svg class="ic"><use href="#i-clock" /></svg>
+              Jam buka
+            </h5>
+            <p>Setiap Hari <span data-hours-dot>07.00–23.00</span></p>
+          </div>
+          <div class="foot-col">
+            <h5>
+              <svg class="ic"><use href="#i-pin" /></svg>
+              Lokasi
+            </h5>
+            <p>Jl. Rumah Kita Rumah Rakyat</p>
+            <p>Sebelah Dapur MBG</p>
+            <p>
+              <a href="https://maps.google.com" target="_blank" rel="noopener">
+                https://pokoknya.inilink,google.maps.com
+              </a>
+            </p>
+          </div>
+          <div class="foot-col">
+            <h5>
+              <svg class="ic"><use href="#i-phone" /></svg>
+              Hubungi kami
+            </h5>
+            <p>
+              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">
+                <svg class="ic"><use href="#i-wa" /></svg>
+                WhatsApp
+              </a>
+            </p>
+            <p>
+              <a href="https://instagram.com/" target="_blank" rel="noopener">
+                <svg class="ic"><use href="#i-insta" /></svg>
+                Instagram
+              </a>
+            </p>
+            <p>
+              <a href="https://tiktok.com/" target="_blank" rel="noopener">
+                <svg class="ic"><use href="#i-music" /></svg>
+                TikTok
+              </a>
+            </p>
+          </div>
+        </div>
+        <div class="foot-line"></div>
+        <div class="foot-bottom">
+          <span>© 2026 Rental PS Zone</span>
+          <nav>
+            <a href="#katalog" data-scroll="katalog">Katalog</a>
+            ·
+            <a href="#booking" data-scroll="booking">Booking</a>
+            ·
+            <a href="#cek-booking" data-goto="cek-booking">Cek kode booking</a>
+          </nav>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ============ PELANGGAN: CEK BOOKING ============ -->
+    <section class="view customer" id="cek-booking" data-theme="dark">
+      <header class="c-header">
+        <a class="brand" href="#pelanggan">
+          <div class="logo-sm">
+            <svg class="ic"><use href="#i-gamepad" /></svg>
+          </div>
+          <div>
+            <b>RENTAL PS ZONE</b>
+            <small>Simpel • Anti-Bentrok</small>
+          </div>
+        </a>
+        <nav class="c-nav">
+          <a href="#pelanggan" data-scroll="katalog" data-goto="pelanggan">Katalog & Jadwal</a>
+          <a href="#pelanggan" data-scroll="booking" data-goto="pelanggan">Booking</a>
+          <a class="active" href="#cek-booking">Cek Kode Booking</a>
+        </nav>
+      </header>
+      <div class="cb-wrap">
+        <div class="cb-card">
+          <h1>Cek Status & Kode Booking</h1>
+          <p class="muted">
+            Masukkan kode booking untuk melihat detail jadwal dan status pembayaranmu.
+          </p>
+          <form class="cb-search" id="cb-form">
+            <div class="cb-input">
+              <svg class="ic"><use href="#i-ticket" /></svg>
+              <input type="text" id="cb-code" value="PSZ-2026-0842" />
+            </div>
+            <button class="btn btn-primary btn-xl" type="submit">Cek Booking</button>
+          </form>
+        </div>
+        <div class="cb-card" id="cb-result"></div>
+      </div>
+    </section>
+
+    <!-- ============ PELANGGAN: QR BAYAR ============ -->
+    <section class="view customer qr-page" id="qr" data-theme="dark">
+      <header class="c-header">
+        <a class="brand" href="#pelanggan">
+          <div class="logo-sm">
+            <svg class="ic"><use href="#i-gamepad" /></svg>
+          </div>
+          <div>
+            <b>RENTAL PS ZONE</b>
+            <small>Simpel • Anti-Bentrok</small>
+          </div>
+        </a>
+        <span class="hdr-label">Kode Pembayaran</span>
+      </header>
+      <div class="qr-wrap">
+        <div class="qr-card">
+          <h2 id="qr-title">Scan QR untuk Bayar</h2>
+          <p class="muted" id="qr-sub">Pembayaran DP booking</p>
+          <span class="deadline">
+            Bayar sebelum
+            <b id="qr-deadline">--:--</b>
+          </span>
+          <div class="qr-box" id="qr-box">
+            <img id="qr-img" src="qr.jpeg" alt="QR Pembayaran" />
+            <canvas id="qr-canvas" width="21" height="21" hidden></canvas>
+          </div>
+          <div class="bank-box" id="bank-box" hidden>
+            <small>Transfer ke rekening</small>
+            <b id="bank-name">BRI</b>
+            <div class="bank-no" id="bank-no">-</div>
+            <span id="bank-holder">a.n. -</span>
+            <button type="button" class="btn btn-light" id="bank-copy">Salin Nomor Rekening</button>
+          </div>
+          <p class="tiny-c">Total yang harus dibayar</p>
+          <div class="qr-amount" id="qr-amount">Rp 0</div>
+          <p class="tiny-c" id="qr-note"></p>
+          <div class="qr-code-row">
+            <span>Kode Booking</span>
+            <b id="qr-code">-</b>
+          </div>
+        </div>
+        <div class="qr-card steps-card">
+          <h2>Cara Pembayaran</h2>
+          <p class="muted" id="qr-steps-sub">Ikuti 4 langkah berikut untuk menyelesaikan DP.</p>
+          <ol class="steps" id="qr-steps"></ol>
+          <div class="warn-box">
+            Jangan tutup halaman ini sampai pembayaran berhasil.
+            <br />
+            Slot hangus jika lewat batas waktu.
+          </div>
+          <button class="btn btn-primary btn-block" id="qr-paid">Saya Sudah Bayar</button>
+          <button class="btn btn-link btn-block" id="qr-cancel">Batalkan & kembali</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MODAL: JADWAL (pelanggan) ============ -->
+    <div class="overlay" id="modal-jadwal" hidden>
+      <div class="modal modal-jadwal">
+        <div class="m-top">
+          <span class="badge-dark" id="j-type">PS5</span>
+          <span class="badge-free" id="j-status">
+            <i class="dot g"></i>
+            Tersedia
+          </span>
+          <button class="m-close" data-close>&times;</button>
+        </div>
+        <h3 id="j-title">Jadwal Unit</h3>
+        <p class="muted" id="j-sub"></p>
+        <hr />
+        <div class="date-chips" id="j-dates"></div>
+        <div class="slots" id="j-slots"></div>
+        <div class="m-foot">
+          <div class="legend">
+            <span>
+              <i class="dot g"></i>
+              Hijau: Tersedia
+            </span>
+            <span>
+              <i class="dot y"></i>
+              Kuning: Sudah Dibooking
+            </span>
+            <span>
+              <i class="dot b"></i>
+              Biru: Pilihanmu
+            </span>
+          </div>
+          <button class="btn btn-primary" id="j-book">Booking Slot Ini &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MODAL: KONFIRMASI (generik) ============ -->
+    <div class="overlay" id="modal-confirm" hidden>
+      <div class="modal modal-confirm">
+        <h3 id="c-title">Konfirmasi</h3>
+        <p class="muted" id="c-text"></p>
+        <div class="m-actions">
+          <button class="btn btn-light" data-close>Batal</button>
+          <button class="btn btn-primary" id="c-ok">Ya, Lanjut</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="data.js"></script>
+    <script src="pelanggan.js"></script>
+  </body>
+</html>
